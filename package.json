@@ -1,0 +1,29 @@
+{
+  "name": "whatsapp-router-bot-template",
+  "version": "1.0.0",
+  "description": "Dynamic, reusable WhatsApp Cloud API router bot template configured for Render.com",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "whatsapp",
+    "whatsapp-cloud-api",
+    "meta",
+    "chatbot",
+    "express",
+    "render"
+  ],
+  "author": "moadh-auto",
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
