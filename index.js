@@ -9,8 +9,8 @@ const MAX_MAP_SIZE_BEFORE_PRUNE = 1000;
 
 const DEFAULT_CONFIG = Object.freeze({
   port: 3000,
-  verifyToken: "almanama_verify_2026",
-  companyName: "شركة المنامة المحدودة للصرافة",
+  verifyToken: "alumara_verify_2026",
+  companyName: "شركة الأمراء المحدودة للصرافة",
   companyWhatsapp: "9647808992220",
   greetingTemplate: "مرحباً {name} 👋",
   fallbackName: "عزيزنا العميل",
