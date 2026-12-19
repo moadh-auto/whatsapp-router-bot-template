@@ -25,8 +25,8 @@
 | :--- | :--- | :---: | :--- |
 | `WHATSAPP_TOKEN` | التوكن الدائم للوصول إلى Meta WhatsApp Cloud API | نعم | — |
 | `PHONE_NUMBER_ID` | معرف رقم البوت (`Phone Number ID`) من لوحة Meta | نعم | — |
-| `VERIFY_TOKEN` | رمز التحقق المستخدم عند تفعيل Webhook في Meta | اختياري | `almanama_verify_2026` |
-| `COMPANY_NAME` | اسم الشركة (يستبدل الرمز `{company}` داخل النصوص) | اختياري | `شركة المنامة المحدودة للصرافة` |
+| `VERIFY_TOKEN` | رمز التحقق المستخدم عند تفعيل Webhook في Meta | اختياري | `alumara_verify_2026` |
+| `COMPANY_NAME` | اسم الشركة (يستبدل الرمز `{company}` داخل النصوص) | اختياري | `شركة الأمراء المحدودة للصرافة` |
 | `COMPANY_WHATSAPP` | رقم واتساب الشركة الرئيسي (يُنظف تلقائياً من `+` والمسافات ليبقى أرقاماً فقط) | اختياري | `9647808992220` |
 | `GREETING_TEMPLATE` | قالب رسالة الترحيب الأولى (يدعم `{name}` و `{company}`) | اختياري | `مرحباً {name} 👋` |
 | `FALLBACK_NAME` | الاسم البديل عند عدم توفر اسم ملف شخصي للعميل | اختياري | `عزيزنا العميل` |
@@ -57,7 +57,7 @@
 1. افتح تطبيقك في [Meta for Developers](https://developers.facebook.com) ثم انتقل إلى **WhatsApp → Configuration**.
 2. في قسم **Webhook** اضغط **Edit** وأدخل:
    - **Callback URL:** `https://your-bot.onrender.com/webhook`
-   - **Verify Token:** نفس القيمة المضبوطة في `VERIFY_TOKEN` (الافتراضية: `almanama_verify_2026`).
+   - **Verify Token:** نفس القيمة المضبوطة في `VERIFY_TOKEN` (الافتراضية: `alumara_verify_2026`).
 3. اضغط **Verify and save**.
 4. من قائمة **Webhook fields** فعّل الاشتراك (Subscribe) لحقل **`messages`**.
 
