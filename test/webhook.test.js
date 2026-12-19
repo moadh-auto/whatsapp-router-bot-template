@@ -160,11 +160,11 @@ test("renderTemplate replaces {name}, {company}, and escaped \\n newlines", () =
   );
 });
 
-test("loadConfigFromEnv applies exact fallback values for Almanama Exchange", () => {
+test("loadConfigFromEnv applies exact fallback values for alumara Exchange", () => {
   const cfg = loadConfigFromEnv({});
-  assert.equal(cfg.companyName, "شركة المنامة المحدودة للصرافة");
+  assert.equal(cfg.companyName, "شركة الأمراء المحدودة للصرافة");
   assert.equal(cfg.companyWhatsapp, "9647808992220");
-  assert.equal(cfg.verifyToken, "almanama_verify_2026");
+  assert.equal(cfg.verifyToken, "alumara_verify_2026");
   assert.equal(cfg.greetingTemplate, "مرحباً {name} 👋");
   assert.equal(cfg.fallbackName, "عزيزنا العميل");
   assert.equal(
@@ -206,22 +206,22 @@ test("buildCtaUrl cleans number and appends encoded ?text= only when prefilledTe
   assert.equal(
     buildCtaUrl("+964 780 899 2220", "مرحباً {name}، أود التواصل مع {company}", {
       name: "أحمد",
-      company: "شركة المنامة",
+      company: "شركة الأمراء",
     }),
     `https://wa.me/9647808992220?text=${encodeURIComponent(
-      "مرحباً أحمد، أود التواصل مع شركة المنامة"
+      "مرحباً أحمد، أود التواصل مع شركة الأمراء"
     )}`
   );
 });
 
 test("GET / and GET /ping return 200 OK health responses", async () => {
-  const app = createApp({ companyName: "شركة المنامة المحدودة للصرافة" });
+  const app = createApp({ companyName: "شركة الأمراء المحدودة للصرافة" });
   const bot = await startServer(app);
   try {
     const rootRes = await fetch(`${bot.url}/`);
     assert.equal(rootRes.status, 200);
     const rootText = await rootRes.text();
-    assert.match(rootText, /شركة المنامة المحدودة للصرافة/);
+    assert.match(rootText, /شركة الأمراء المحدودة للصرافة/);
 
     const pingRes = await fetch(`${bot.url}/ping`);
     assert.equal(pingRes.status, 200);
@@ -236,7 +236,7 @@ test("GET /webhook verifies token using default and custom tokens", async () => 
   const defaultBot = await startServer(defaultApp);
   try {
     const okRes = await fetch(
-      `${defaultBot.url}/webhook?hub.mode=subscribe&hub.verify_token=almanama_verify_2026&hub.challenge=chal_99`
+      `${defaultBot.url}/webhook?hub.mode=subscribe&hub.verify_token=alumara_verify_2026&hub.challenge=chal_99`
     );
     assert.equal(okRes.status, 200);
     assert.equal(await okRes.text(), "chal_99");
@@ -394,7 +394,7 @@ test("POST /webhook responds 200 immediately, marks read, and sends 3 sequential
       interactive: {
         type: "cta_url",
         body: {
-          text: "للتحدث مع خدمة عملاء شركة المنامة المحدودة للصرافة اضغط على الزر التالي:",
+          text: "للتحدث مع خدمة عملاء شركة الأمراء المحدودة للصرافة اضغط على الزر التالي:",
         },
         action: {
           name: "cta_url",
@@ -412,7 +412,7 @@ test("POST /webhook responds 200 immediately, marks read, and sends 3 sequential
       to: "9647701234567",
       type: "text",
       text: {
-        body: "✅ انتهت الدردشة.\nشكراً لتواصلك مع شركة المنامة المحدودة للصرافة.",
+        body: "✅ انتهت الدردشة.\nشكراً لتواصلك مع شركة الأمراء المحدودة للصرافة.",
       },
     });
   } finally {
